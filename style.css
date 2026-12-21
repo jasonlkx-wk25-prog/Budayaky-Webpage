@@ -1,0 +1,97 @@
+:root {
+  --crimson: #880D1E;
+  --ivory: #F2FAEE;
+  --seafoam: #A7DBD7;
+  --cerulean: #457C9A;
+  --navy: #1C3657;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--navy);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+
+.songket-pattern {
+  background-color: var(--navy);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(167, 219, 215, 0.08) 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(136, 13, 30, 0.14) 2px, transparent 2px),
+    linear-gradient(45deg, rgba(69, 124, 154, 0.07) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(69, 124, 154, 0.07) 25%, transparent 25%);
+  background-size: 36px 36px;
+}
+
+.batik-subtle {
+  background-image: radial-gradient(rgba(69, 124, 154, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F2FAEE;
+}
+::-webkit-scrollbar-thumb {
+  background: #457C9A;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1C3657;
+}
+
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-view {
+  animation: fadeSlideUp 0.28s ease-out forwards;
+}
+
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.85; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.pin-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulseRing 2.2s infinite ease-out;
+}
+
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.adventure-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.adventure-marquee-wrapper:hover .adventure-marquee-track {
+  animation-play-state: paused;
+}

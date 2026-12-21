@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budayaku — Discover the Soul of Malaysia</title>
+ 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: '#880D1E',
+            ivory: '#F2FAEE',
+            seafoam: '#A7DBD7',
+            cerulean: '#457C9A',
+            navy: '#1C3657',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+ 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#880D1E] selection:text-[#F2FAEE]">
+
+ 
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-[#1C3657]/90 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="bg-[#F2FAEE] border-2 border-[#A7DBD7] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="relative bg-[#1C3657]">
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-cover" />
+        <button onclick="closeLightbox()" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#880D1E] text-[#F2FAEE] flex items-center justify-center hover:scale-105 transition shadow-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span id="lightbox-tag" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#A7DBD7]/50 text-[#1C3657] mb-1"></span>
+          <h3 id="lightbox-title" class="text-xl font-bold text-[#1C3657]"></h3>
+          <p id="lightbox-caption" class="text-sm text-[#457C9A] mt-0.5"></p>
+        </div>
+        <span id="lightbox-author" class="text-xs font-medium text-[#1C3657]/75 bg-white px-3 py-1.5 rounded-xl border border-[#A7DBD7]"></span>
+      </div>
+    </div>
+  </div>
+
+  
+  <header class="sticky top-0 z-40 shadow-lg">
+    
+    <div class="bg-[#1C3657] text-[#F2FAEE] border-b border-[#457C9A]/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          
+          <button onclick="navigateTo('homepage', 'overview')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-[#880D1E] border-2 border-[#A7DBD7] flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
+              
+              <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none">
+                <circle cx="18" cy="10" r="5.5" fill="#F2FAEE" fill-opacity="0.92"/>
+                <circle cx="25.6" cy="15.5" r="5.5" fill="#A7DBD7" fill-opacity="0.92"/>
+                <circle cx="22.7" cy="24.5" r="5.5" fill="#F2FAEE" fill-opacity="0.92"/>
+                <circle cx="13.3" cy="24.5" r="5.5" fill="#A7DBD7" fill-opacity="0.92"/>
+                <circle cx="10.4" cy="15.5" r="5.5" fill="#F2FAEE" fill-opacity="0.92"/>
+                <circle cx="18" cy="18" r="3" fill="#880D1E"/>
+                <line x1="18" y1="18" x2="24" y2="11" stroke="#F2FAEE" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="24.5" cy="10.5" r="1.4" fill="#A7DBD7"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#F2FAEE]">Budayaku</span>
+              <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-[#A7DBD7] -mt-1">Malaysia Heritage & Travel</span>
+            </div>
+          </button>
+
+          
+          <nav class="hidden lg:flex items-center gap-1" id="desktop-main-nav">
+            
+          </nav>
+
+          
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="toggleCurrency()" title="Switch Currency (MYR / USD)" class="px-2.5 py-1.5 rounded-xl bg-[#457C9A]/30 hover:bg-[#457C9A]/50 border border-[#A7DBD7]/40 text-xs font-semibold text-[#F2FAEE] transition flex items-center gap-1.5">
+              <i class="fa-solid fa-coins text-[#A7DBD7]"></i>
+              <span id="nav-currency-label">MYR</span>
+            </button>
+
+            <button onclick="navigateTo('account', 'wishlist')" title="Saved Wishlist" class="relative p-2 rounded-xl bg-[#457C9A]/25 hover:bg-[#457C9A]/50 border border-[#A7DBD7]/30 text-[#F2FAEE] transition">
+              <i class="fa-solid fa-heart text-[#A7DBD7]"></i>
+              <span id="nav-wishlist-count" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#880D1E] text-[#F2FAEE] text-[10px] font-bold flex items-center justify-center border border-[#F2FAEE]">3</span>
+            </button>
+
+            <button onclick="navigateTo('account', 'auth')" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl bg-[#880D1E] hover:bg-[#a11226] text-[#F2FAEE] text-xs sm:text-sm font-semibold transition shadow-sm border border-[#A7DBD7]/30">
+              <i class="fa-solid fa-user-circle"></i>
+              <span id="nav-user-name" class="max-w-[90px] truncate">Aisyah Z.</span>
+            </button>
+
+            
+            <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-[#457C9A]/30 text-[#F2FAEE] hover:bg-[#457C9A]/50">
+              <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div id="subnav-bar" class="bg-[#457C9A] text-[#F2FAEE] border-b-2 border-[#A7DBD7] shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="subnav-section-badge" class="px-2.5 py-0.5 rounded-lg bg-[#1C3657] text-[#A7DBD7] text-xs font-bold uppercase tracking-wider">HOMEPAGE</span>
+          <i class="fa-solid fa-chevron-right text-[10px] text-[#A7DBD7]"></i>
+        </div>
+        <div id="subnav-links" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+          
+        </div>
+      </div>
+    </div>
+
+
+    <div id="mobile-drawer" class="hidden lg:hidden bg-[#1C3657] text-[#F2FAEE] border-b-2 border-[#A7DBD7] px-4 py-4 space-y-3 max-h-[80vh] overflow-y-auto">
+ 
+    </div>
+  </header>
+
+  
+  <main id="app-content" class="flex-1 w-full">
+      </main>
+
+
+  <footer class="bg-[#1C3657] text-[#F2FAEE] border-t-4 border-[#880D1E] mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+       
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#880D1E] border border-[#A7DBD7] flex items-center justify-center">
+              <i class="fa-solid fa-compass text-[#F2FAEE]"></i>
+            </div>
+            <span class="font-display text-2xl font-bold text-[#F2FAEE]">Budayaku</span>
+          </div>
+          <p class="text-sm text-[#A7DBD7] leading-relaxed">
+            <em>"Budayaku"</em> — meaning <strong>My Culture</strong> in Bahasa Melayu — celebrates Malaysia's vibrant tapestry of Malay, Chinese, Indian, and Indigenous Bornean heritage, rainforests, islands, and culinary soul.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-full text-xs bg-[#457C9A]/30 border border-[#A7DBD7]/40 text-[#F2FAEE]">🇲🇾 Peninsular & Borneo</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-[#880D1E]/80 border border-[#A7DBD7]/40 text-[#F2FAEE]">UNESCO Heritage</span>
+          </div>
+        </div>
+
+   
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-[#A7DBD7] mb-3">1. Explore</h4>
+          <ul class="space-y-2 text-sm text-[#F2FAEE]/85">
+            <li><button onclick="navigateTo('explore', 'popular')" class="hover:text-[#A7DBD7] transition">Popular Places</button></li>
+            <li><button onclick="navigateTo('explore', 'historical')" class="hover:text-[#A7DBD7] transition">Historical Places</button></li>
+            <li><button onclick="navigateTo('explore', 'adventure')" class="hover:text-[#A7DBD7] transition">Adventure Activities</button></li>
+            <li><button onclick="navigateTo('explore', 'food')" class="hover:text-[#A7DBD7] transition">Local Food</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-[#A7DBD7] mb-3">2. Experience</h4>
+          <ul class="space-y-2 text-sm text-[#F2FAEE]/85">
+            <li><button onclick="navigateTo('experience', 'hosts')" class="hover:text-[#A7DBD7] transition">Local Host Profile</button></li>
+            <li><button onclick="navigateTo('experience', 'details')" class="hover:text-[#A7DBD7] transition">Experience Details</button></li>
+            <li><button onclick="navigateTo('experience', 'booking')" class="hover:text-[#A7DBD7] transition">Booking</button></li>
+          </ul>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-[#A7DBD7] mt-5 mb-3">3. Trip Planner</h4>
+          <ul class="space-y-2 text-sm text-[#F2FAEE]/85">
+            <li><button onclick="navigateTo('planner', 'schedule')" class="hover:text-[#A7DBD7] transition">Create Schedule</button></li>
+            <li><button onclick="navigateTo('planner', 'budget')" class="hover:text-[#A7DBD7] transition">Travel Budget</button></li>
+            <li><button onclick="navigateTo('planner', 'map')" class="hover:text-[#A7DBD7] transition">Interactive Map</button></li>
+            <li><button onclick="navigateTo('planner', 'weather')" class="hover:text-[#A7DBD7] transition">Weather Information</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-[#A7DBD7] mb-3">4. Community</h4>
+          <ul class="space-y-2 text-sm text-[#F2FAEE]/85">
+            <li><button onclick="navigateTo('community', 'reviews')" class="hover:text-[#A7DBD7] transition">Travel Reviews</button></li>
+            <li><button onclick="navigateTo('community', 'photos')" class="hover:text-[#A7DBD7] transition">Travel Photos</button></li>
+            <li><button onclick="navigateTo('community', 'tips')" class="hover:text-[#A7DBD7] transition">Travel Tips</button></li>
+            <li><button onclick="navigateTo('community', 'recommendations')" class="hover:text-[#A7DBD7] transition">User Recommendations</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-[#A7DBD7] mb-3">5. User Account</h4>
+          <ul class="space-y-2 text-sm text-[#F2FAEE]/85">
+            <li><button onclick="navigateTo('account', 'auth')" class="hover:text-[#A7DBD7] transition">Sign up / Log in</button></li>
+            <li><button onclick="navigateTo('account', 'bookings')" class="hover:text-[#A7DBD7] transition">My Bookings</button></li>
+            <li><button onclick="navigateTo('account', 'myschedule')" class="hover:text-[#A7DBD7] transition">My Schedule</button></li>
+            <li><button onclick="navigateTo('account', 'wishlist')" class="hover:text-[#A7DBD7] transition">Saved Wishlist</button></li>
+            <li><button onclick="navigateTo('account', 'settings')" class="hover:text-[#A7DBD7] transition">Account Settings</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-[#457C9A]/30 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A7DBD7]">
+        <p>© 2026 Budayaku Malaysia Travel & Cultural Portal. Crafted with ❤️ for Selamat Datang ke Malaysia.</p>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-full bg-[#880D1E]" title="#880D1E"></span>
+          <span class="inline-block w-3 h-3 rounded-full bg-[#F2FAEE] border border-[#457C9A]" title="#F2FAEE"></span>
+          <span class="inline-block w-3 h-3 rounded-full bg-[#A7DBD7]" title="#A7DBD7"></span>
+          <span class="inline-block w-3 h-3 rounded-full bg-[#457C9A]" title="#457C9A"></span>
+          <span class="inline-block w-3 h-3 rounded-full bg-[#1C3657] border border-[#A7DBD7]" title="#1C3657"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <script src="script.js"></script>
+</body>
+</html>
